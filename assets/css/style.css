@@ -277,6 +277,9 @@ textarea{resize:vertical;min-height:130px;}
 .footer-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding-top:2rem;font-size:.8rem;color:var(--espresso-soft);}
 .footer-bottom a{color:var(--espresso-soft);}
 .footer-bottom a:hover{color:var(--oxblood);}
+.footer-credit{flex-basis:100%;text-align:center;margin-top:1.2rem;padding-top:1.2rem;border-top:1px solid var(--line);font-size:.78rem;color:var(--espresso-soft);}
+.footer-credit a{color:var(--oxblood);border-bottom:1px solid transparent;transition:border-color .3s;}
+.footer-credit a:hover{border-color:var(--oxblood);color:var(--oxblood);}
 
 /* ---------- Page hero (interior) ---------- */
 .page-hero{padding:11rem 0 4rem;background:var(--ecru);border-bottom:1px solid var(--line);}
