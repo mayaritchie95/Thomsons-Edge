@@ -192,6 +192,48 @@
     });
   });
 
+  // Services dropdown: smooth-scroll to section on the services page, reveal target
+  function revealSection(el) {
+    if (!el) return;
+    el.querySelectorAll(".reveal").forEach(function (r) { r.classList.add("in"); });
+  }
+  var onServicesPage = /\/services(\.html)?$/.test(window.location.pathname);
+
+  // If we arrived with a hash (e.g. /services.html#design), reveal that section
+  if (onServicesPage && window.location.hash) {
+    var initial = document.querySelector(window.location.hash);
+    if (initial) {
+      revealSection(initial);
+      // Re-scroll after layout settles so the header offset is respected
+      setTimeout(function () {
+        initial.scrollIntoView({ behavior: "auto", block: "start" });
+      }, 60);
+    }
+  }
+
+  // Dropdown links
+  document.querySelectorAll('.nav-dropdown__menu a[href*="#"]').forEach(function (link) {
+    link.addEventListener("click", function (ev) {
+      var url = new URL(link.href, window.location.origin);
+      var samePage = url.pathname === window.location.pathname;
+      if (samePage && url.hash) {
+        var target = document.querySelector(url.hash);
+        if (target) {
+          ev.preventDefault();
+          revealSection(target);
+          target.scrollIntoView({ behavior: "smooth", block: "start" });
+          history.pushState(null, "", url.hash);
+          // close mobile menu if open
+          if (nav && nav.classList.contains("open")) {
+            nav.classList.remove("open");
+            if (toggle) toggle.setAttribute("aria-expanded", "false");
+          }
+        }
+      }
+      // cross-page links fall through to normal navigation (hash handled on load)
+    });
+  });
+
   // Footer year
   var y = document.getElementById("year");
   if (y) y.textContent = new Date().getFullYear();

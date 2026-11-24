@@ -42,7 +42,14 @@
     </button>
     <nav class="nav" id="primary-nav" aria-label="Primary">
       <a href="/projects.html" class="active">Projects</a>
-      <a href="/services.html">Services</a>
+      <div class="nav-dropdown">
+        <a href="/services.html" class="nav-dropdown__toggle">Services <span class="nav-dropdown__caret" aria-hidden="true"></span></a>
+        <div class="nav-dropdown__menu">
+          <a href="/services.html#design">Design</a>
+          <a href="/services.html#renovation">Renovation</a>
+          <a href="/services.html#cabinetry">Cabinetry &amp; Packages</a>
+        </div>
+      </div>
       <a href="/about.html">About</a>
       <a href="/contact.html" class="btn btn--ghost">Book a Design Consultation</a>
     </nav>

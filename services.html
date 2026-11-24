@@ -56,7 +56,14 @@
     </button>
     <nav class="nav" id="primary-nav" aria-label="Primary">
       <a href="/projects.html">Projects</a>
-      <a href="/services.html" class="active">Services</a>
+      <div class="nav-dropdown nav-dropdown--active">
+        <a href="/services.html" class="nav-dropdown__toggle active">Services <span class="nav-dropdown__caret" aria-hidden="true"></span></a>
+        <div class="nav-dropdown__menu">
+          <a href="/services.html#design">Design</a>
+          <a href="/services.html#renovation">Renovation</a>
+          <a href="/services.html#cabinetry">Cabinetry &amp; Packages</a>
+        </div>
+      </div>
       <a href="/about.html">About</a>
       <a href="/contact.html" class="btn btn--ghost">Book a Design Consultation</a>
     </nav>
@@ -71,7 +78,7 @@
     </div>
   </section>
 
-  <section class="bg-offwhite">
+  <section class="bg-offwhite" id="design">
     <div class="wrap split">
       <div class="reveal"><img src="/assets/img/design-service.jpg" alt="Modern walnut kitchen with integrated banquette by Thomson's Edge" loading="lazy" decoding="async"></div>
       <div class="reveal">
@@ -84,7 +91,7 @@
     </div>
   </section>
 
-  <section class="bg-ecru">
+  <section class="bg-ecru" id="renovation">
     <div class="wrap split">
       <div class="reveal">
         <p class="eyebrow">Service Two</p>
@@ -97,7 +104,7 @@
     </div>
   </section>
 
-  <section class="bg-offwhite">
+  <section class="bg-offwhite" id="cabinetry">
     <div class="wrap split split--stretch">
       <div class="reveal split__media"><img src="/assets/img/cabinetry-service.jpg" alt="White shaker cabinetry and quartz counters in a Thomson's Edge laundry room" loading="lazy" decoding="async"></div>
       <div class="reveal">
