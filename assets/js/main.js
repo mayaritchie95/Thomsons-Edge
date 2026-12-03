@@ -41,7 +41,10 @@
           }
         });
       },
-      { threshold: 0.12 }
+      // threshold 0 + bottom margin: tall sections (like the project grid)
+      // can never be 12% on screen at once, so trigger as soon as the top edge
+      // comes a little way into view instead.
+      { threshold: 0, rootMargin: "0px 0px -8% 0px" }
     );
     reveals.forEach(function (el) { io.observe(el); });
   } else {
