@@ -234,6 +234,116 @@
     });
   });
 
+  // Project gallery lightbox
+  var lb = document.getElementById("lightbox");
+  if (lb) {
+    var lbImg = lb.querySelector(".lightbox__img");
+    var lbTitle = lb.querySelector(".lightbox__title");
+    var lbSub = lb.querySelector(".lightbox__sub");
+    var lbIndex = lb.querySelector(".lightbox__index");
+    var lbTotal = lb.querySelector(".lightbox__total");
+    var lbThumbs = lb.querySelector(".lightbox__thumbs");
+    var btnClose = lb.querySelector(".lightbox__close");
+    var btnPrev = lb.querySelector(".lightbox__nav--prev");
+    var btnNext = lb.querySelector(".lightbox__nav--next");
+    var photos = [];
+    var current = 0;
+    var lastFocused = null;
+
+    function showPhoto(i) {
+      if (!photos.length) return;
+      current = (i + photos.length) % photos.length;
+      lbImg.classList.remove("loaded");
+      var src = photos[current];
+      var pre = new Image();
+      pre.onload = function () {
+        lbImg.src = src;
+        lbImg.classList.add("loaded");
+      };
+      pre.src = src;
+      lbImg.alt = (lbTitle.textContent || "Project") + " photo " + (current + 1);
+      lbIndex.textContent = current + 1;
+      var thumbs = lbThumbs.querySelectorAll("button");
+      thumbs.forEach(function (t, idx) {
+        t.classList.toggle("active", idx === current);
+        if (idx === current && t.scrollIntoView) t.scrollIntoView({ block: "nearest", inline: "center" });
+      });
+    }
+
+    function openGallery(btn) {
+      try {
+        photos = JSON.parse(btn.getAttribute("data-gallery"));
+      } catch (e) {
+        photos = [];
+      }
+      if (!photos.length) return;
+      lastFocused = btn;
+      lbTitle.textContent = btn.getAttribute("data-title") || "";
+      // strip HTML entities from meta for display
+      var meta = (btn.getAttribute("data-meta") || "").replace(/&middot;/g, "·").replace(/&amp;/g, "&");
+      lbSub.textContent = meta;
+      lbTotal.textContent = photos.length;
+      lb.classList.toggle("single", photos.length <= 1);
+
+      // build thumbnails
+      lbThumbs.innerHTML = "";
+      if (photos.length > 1) {
+        photos.forEach(function (src, idx) {
+          var tb = document.createElement("button");
+          tb.type = "button";
+          tb.setAttribute("aria-label", "View photo " + (idx + 1));
+          var im = document.createElement("img");
+          im.src = src;
+          im.alt = "";
+          im.loading = "lazy";
+          tb.appendChild(im);
+          tb.addEventListener("click", function () { showPhoto(idx); });
+          lbThumbs.appendChild(tb);
+        });
+      }
+
+      showPhoto(0);
+      lb.classList.add("open");
+      lb.setAttribute("aria-hidden", "false");
+      document.body.classList.add("lightbox-open");
+      btnClose.focus();
+    }
+
+    function closeGallery() {
+      lb.classList.remove("open");
+      lb.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("lightbox-open");
+      if (lastFocused && lastFocused.focus) lastFocused.focus();
+    }
+
+    document.querySelectorAll(".proj[data-gallery]").forEach(function (btn) {
+      btn.addEventListener("click", function () { openGallery(btn); });
+    });
+
+    btnClose.addEventListener("click", closeGallery);
+    btnPrev.addEventListener("click", function () { showPhoto(current - 1); });
+    btnNext.addEventListener("click", function () { showPhoto(current + 1); });
+    lb.addEventListener("click", function (e) {
+      if (e.target === lb || e.target.classList.contains("lightbox__stage") || e.target.classList.contains("lightbox__figure")) {
+        closeGallery();
+      }
+    });
+    document.addEventListener("keydown", function (e) {
+      if (!lb.classList.contains("open")) return;
+      if (e.key === "Escape") closeGallery();
+      else if (e.key === "ArrowLeft") showPhoto(current - 1);
+      else if (e.key === "ArrowRight") showPhoto(current + 1);
+    });
+
+    // basic swipe support
+    var sx = 0;
+    lb.addEventListener("touchstart", function (e) { sx = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener("touchend", function (e) {
+      var dx = e.changedTouches[0].clientX - sx;
+      if (Math.abs(dx) > 50) showPhoto(current + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+  }
+
   // Footer year
   var y = document.getElementById("year");
   if (y) y.textContent = new Date().getFullYear();
